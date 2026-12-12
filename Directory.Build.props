@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GameDir>$(MSBuildThisFileDirectory)..</GameDir>
+    <ML>$(GameDir)\MelonLoader</ML>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(ML)\net6\MelonLoader.dll" Private="false" />
+    <Reference Include="$(ML)\net6\0Harmony.dll" Private="false" />
+    <Reference Include="$(ML)\net6\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(ML)\net6\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\Il2CppSystem.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.AIModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.AnimationModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(ML)\Il2CppAssemblies\UnityEngine.ImageConversionModule.dll" Private="false" />
+  </ItemGroup>
+</Project>

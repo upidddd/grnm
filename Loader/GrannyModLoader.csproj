@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>GrannyModLoader</AssemblyName>
+    <RootNamespace>GrannyModding</RootNamespace>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\mods_button.png" LogicalName="mods_button.png" />
+    <EmbeddedResource Include="Assets\mods_title.png" LogicalName="mods_title.png" />
+    <EmbeddedResource Include="Assets\human.bin" LogicalName="human.bin" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.0.1" />
+    <EmbeddedResource Include="Assets\font.png" LogicalName="font.png" />
+    <EmbeddedResource Include="Assets\font.txt" LogicalName="font.txt" />
+    <EmbeddedResource Include="Assets\open_folder.png" LogicalName="open_folder.png" />
+  </ItemGroup>
+  <!-- the C# compiler for script mods -->
+  <Target Name="CopyCompiler" AfterTargets="Build" Condition="'$(SkipDeploy)' != 'true'">
+    <ItemGroup><CompilerDll Include="$(OutputPath)Microsoft.CodeAnalysis*.dll" /></ItemGroup>
+    <Copy SourceFiles="@(CompilerDll)" DestinationFolder="$(GameDir)\UserLibs" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyToMods" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\Mods" SkipUnchangedFiles="true" Condition="'$(SkipDeploy)' != 'true'" />
+  </Target>
+</Project>

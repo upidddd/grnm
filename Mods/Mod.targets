@@ -1,0 +1,20 @@
+<Project>
+  <!-- every mod project: reference the loader, then pack mod.json + dll + assets into GrannyMods\<Name>.grnm -->
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\Loader\GrannyModLoader.csproj" Private="false" />
+  </ItemGroup>
+  <Target Name="PackGrnm" AfterTargets="Build">
+    <PropertyGroup>
+      <Stage>$(MSBuildProjectDirectory)\obj\grnm</Stage>
+    </PropertyGroup>
+    <RemoveDir Directories="$(Stage)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(Stage)\mod.dll" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\mod.json" DestinationFolder="$(Stage)" />
+    <ItemGroup>
+      <ModAsset Include="$(MSBuildProjectDirectory)\assets\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModAsset)" DestinationFolder="$(Stage)\assets\%(RecursiveDir)" />
+    <MakeDir Directories="$(GameDir)\GrannyMods" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(GameDir)\GrannyMods\$(AssemblyName).grnm" Overwrite="true" />
+  </Target>
+</Project>
