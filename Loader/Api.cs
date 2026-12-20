@@ -116,7 +116,7 @@ namespace GrannyModding
         }
     }
 
-    /// <summary>Extra entries in Options → Difficulty.</summary>
+    /// <summary>Extra entries in Options > Difficulty.</summary>
     public static class Difficulty
     {
         internal class Entry { public string Name; public string BaseOption; public GrannyMod Owner; }

@@ -4,7 +4,7 @@ Lets anyone change how Granny plays without touching the game files. A mod is a 
 
 ## A mod in one minute (nothing to install)
 
-1. Make a text file `MyMod.cs` in the `GrannyMods` folder (**Mods** → **Open Folder**).
+1. Make a text file `MyMod.cs` in the `GrannyMods` folder (**Mods** > **Open Folder**).
 2. Paste the example below, change something and save.
 3. Go back to the game: the mod is already running. Save again and it updates. No restart.
 
@@ -167,7 +167,7 @@ public override void OnUpdate()
 }
 ```
 
-It appears in Options → Difficulty. The second argument is the normal difficulty the game runs underneath your rules: `EASY`, `NORMAL`, `HARD`, `EXTREME`.
+It appears in Options > Difficulty. The second argument is the normal difficulty the game runs underneath your rules: `EASY`, `NORMAL`, `HARD`, `EXTREME`.
 
 ## Settings and shared flags
 
