@@ -8,7 +8,7 @@ using System.Text.Json;
 using MelonLoader;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(GrannyModding.ModLoader), "GrannyModLoader", "1.0.3", "local")]
+[assembly: MelonInfo(typeof(GrannyModding.ModLoader), "GrannyModLoader", "1.0.4", "local")]
 [assembly: MelonGame("DVloper", "Granny")]
 
 namespace GrannyModding
