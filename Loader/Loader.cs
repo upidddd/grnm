@@ -81,7 +81,11 @@ namespace GrannyModding
         void CreateInstance(LoadedMod lm, Assembly asm)
         {
             Type modType = null;
-            foreach (var t in asm.GetTypes())
+            Type[] types;
+            // the plain message ("one or more types") hides which reference is missing
+            try { types = asm.GetTypes(); }
+            catch (ReflectionTypeLoadException ex) { throw new Exception(ex.LoaderExceptions[0]?.Message ?? ex.Message); }
+            foreach (var t in types)
                 if (!t.IsAbstract && typeof(GrannyMod).IsAssignableFrom(t)) { modType = t; break; }
             if (modType == null) throw new Exception("no class based on GrannyMod");
 
