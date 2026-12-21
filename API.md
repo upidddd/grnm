@@ -47,7 +47,7 @@ var speed = Setting("speed", 5f);     // speed.Value is saved
 
 ## A bigger mod (C# project)
 
-Needs the .NET 8 SDK. Run these in the `GrannyModding` folder.
+Needs the .NET 8 SDK. Run these in the `grnm` folder (the clone, inside the Granny folder).
 
 ```
 .\new-mod.cmd MyMod          create a project from the template
