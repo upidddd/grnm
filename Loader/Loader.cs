@@ -58,7 +58,11 @@ namespace GrannyModding
                 {
                     var je = zip.GetEntry("mod.json") ?? throw new Exception("mod.json missing");
                     using (var r = new StreamReader(je.Open()))
-                        lm.Info = JsonSerializer.Deserialize<ModInfo>(r.ReadToEnd(), new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true });
+                    {
+                        // the plain message names a line and a position, but not the file
+                        try { lm.Info = JsonSerializer.Deserialize<ModInfo>(r.ReadToEnd(), new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true }); }
+                        catch (JsonException ex) { throw new Exception("mod.json: " + ex.Message); }
+                    }
                     if (lm.Info == null) throw new Exception("mod.json is empty");
                     if (string.IsNullOrEmpty(lm.Info.id)) lm.Info.id = Path.GetFileNameWithoutExtension(file);
                     if (string.IsNullOrEmpty(lm.Info.name)) lm.Info.name = lm.Info.id;
