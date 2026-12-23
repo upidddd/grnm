@@ -28,6 +28,8 @@ adding mods
 
     .grnm files and .cs scripts go into GrannyMods\, next to Granny.exe.
     The Mods menu turns them on and off and reloads them.
+    A mod that fails to load says why there. The full log is
+    MelonLoader\Latest.log.
 
 
 writing a mod
