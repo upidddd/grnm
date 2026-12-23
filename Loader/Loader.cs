@@ -105,7 +105,7 @@ namespace GrannyModding
                 Prefs = MelonPreferences.CreateCategory("grnm_" + lm.Info.id, lm.Info.name),
             };
             lm.Instance = inst;
-            LoggerInstance.Msg($"loaded {lm.Info.name} {lm.Info.version} by {lm.Info.author}");
+            LoggerInstance.Msg($"loaded {lm.Info.name} {lm.Info.version}" + (string.IsNullOrEmpty(lm.Info.author) ? "" : " by " + lm.Info.author));
         }
 
         internal void SetEnabled(LoadedMod m, bool on)
