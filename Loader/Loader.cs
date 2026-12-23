@@ -66,6 +66,7 @@ namespace GrannyModding
                     if (lm.Info == null) throw new Exception("mod.json is empty");
                     if (string.IsNullOrEmpty(lm.Info.id)) lm.Info.id = Path.GetFileNameWithoutExtension(file);
                     if (string.IsNullOrEmpty(lm.Info.name)) lm.Info.name = lm.Info.id;
+                    if (string.IsNullOrEmpty(lm.Info.dll)) lm.Info.dll = "mod.dll";
 
                     var de = zip.GetEntry(lm.Info.dll) ?? throw new Exception(lm.Info.dll + " missing");
                     using var s = de.Open(); using var ms = new MemoryStream(); s.CopyTo(ms); dll = ms.ToArray();
