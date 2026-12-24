@@ -92,7 +92,7 @@ Scenes: `SplashScreen`, `Menu`, `ForestScene`, `Scene` (the house), `EndScene`.
 ## Granny
 
 ```csharp
-Granny.Exists, Granny.Position, Granny.Speed, Granny.CanSeePlayer, Granny.DistanceToPlayer
+Granny.Exists, Granny.Position, Granny.Speed, Granny.CanSeePlayer, Granny.IsFrozen, Granny.DistanceToPlayer
 Granny.SetSpeed(this, 8f);   Granny.ResetSpeed(this);
 Granny.Freeze(this);         Granny.Unfreeze(this);
 Granny.GoTo(point);          // she goes to check the spot, as if she heard something
@@ -130,6 +130,7 @@ Names in `Items.All()` are the game's tags (`exitkey`, `hammer`, `teddy`, full l
 ```csharp
 Game.InHouse, Game.Scene
 Game.Day                  // 1..5, can be set
+Game.Difficulty           // the custom difficulty picked in Options, or ""
 Game.Restart();           Game.MainMenu();
 Game.KillPlayer();        // does nothing while a godmode mod is on
 ```
