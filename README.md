@@ -23,6 +23,8 @@ install
     The loader goes to Mods\GrannyModLoader.dll. Start the game: the
     main menu has a Mods button.
 
+    To update, run git pull and build.cmd again in the grnm folder.
+
 
 adding mods
 
